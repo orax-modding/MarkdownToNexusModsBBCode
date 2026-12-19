@@ -411,6 +411,12 @@ A URL with a fragment:
 
 [url=https://example.com/page#section]https://example.com/page#section[/url]
 
+[size=5][b][color=#FFA58A]🏷️ Excluded content[/b][/color][/size]
+
+The content between the exclude markers is removed from [font=Courier New]OUTPUT.md[/font] before the conversion. It appears in other outputs (for example a Thunderstore README), but not in the Nexus Mods BBCode.
+
+This paragraph is after the exclude markers, so it is converted.
+
 [line]
 
 [size=5][b][color=#FFA58A]End of test document[/b][/color][/size]

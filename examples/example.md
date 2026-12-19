@@ -373,6 +373,26 @@ A URL with a fragment:
 
 https://example.com/page#section
 
+## 🏷️ Excluded content
+
+The content between the exclude markers is removed from `OUTPUT.md` before the conversion. It
+appears in other outputs (for example a Thunderstore README), but not in the Nexus Mods BBCode.
+
+<!-- begin-exclude -->
+
+### Section excluded from Nexus Mods
+
+This section is between the exclude markers, so it does not appear in the BBCode output.
+
+- Excluded list item
+- Another excluded list item
+
+![Excluded image](https://placehold.co/100)
+
+<!-- end-exclude -->
+
+This paragraph is after the exclude markers, so it is converted.
+
 ---
 
 ## End of test document

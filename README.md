@@ -72,6 +72,37 @@ MarkdownToNexusModsBBCode.bat examples\example.md examples\example.txt
 MarkdownToNexusModsBBCode.bat examples\example.md examples\example.txt config\default.lua
 ```
 
+### Exclude content from the output
+
+The PowerShell script removes every block between `<!-- begin-exclude -->` and
+`<!-- end-exclude -->` before the conversion. The batch file calls this script, so it also removes
+these blocks. The Pandoc direct command does not remove them: it only reads the input file.
+
+```markdown
+<!-- begin-exclude -->
+
+This section is not in the Nexus Mods BBCode.
+
+<!-- end-exclude -->
+```
+
+The script writes the filtered Markdown to `OUTPUT.md` in the current directory (or in the publish
+directory with `-PublishDir`), then Pandoc converts this file instead of the input file.
+
+### Publish folder mode
+
+The `-PublishDir` option is made for a mod folder with a `PUBLISH` directory. The script finds the
+mod name from the parent folder name, then uses these paths:
+
+- input: `<mod folder>\<mod name>\README.md`
+- output: `<publish folder>\description_NexusMods.txt`
+- configuration: `config\default.lua` of this repository
+- filtered Markdown: `<publish folder>\OUTPUT.md`
+
+```powershell
+./MarkdownToNexusModsBBCode.ps1 -PublishDir .\PUBLISH
+```
+
 ## Configuration
 
 Heading colors and the inline code font are defined in Lua configuration files under `config/`. The
